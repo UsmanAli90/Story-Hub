@@ -64,3 +64,4 @@ end
 gem "devise"
 gem "bootstrap"
 gem "sassc-rails"
+gem "pundit"
