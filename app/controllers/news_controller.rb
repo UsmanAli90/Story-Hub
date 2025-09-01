@@ -42,6 +42,10 @@ class NewsController < ApplicationController
   end
 
   def news_params
-    params.require(:news).permit(:title, :body, :status, :category, :user_id)
+    if current_user.admin?
+      params.require(:news).permit(:title, :body, :category_id, :status, :image)
+    else
+      params.require(:news).permit(:title, :body, :category_id, :image)
+    end
   end
 end

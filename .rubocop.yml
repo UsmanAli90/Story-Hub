@@ -125,9 +125,15 @@ Metrics/CollectionLiteralLength: # new in 1.47
 Metrics/BlockLength:
   Exclude:
   - 'config/environments/*'
+  - 'config/routes.rb'
+  - 'db/schema.rb'
+  - 'db/migrate/*.rb'
 Metrics/MethodLength:
   Exclude:
   - 'db/migrate/*'
+Metrics/AbcSize:
+  Exclude:
+    - 'db/migrate/*.rb'
 Naming/BlockForwarding: # new in 1.24
   Enabled: true
 Naming/PredicateMethod: # new in 1.76
