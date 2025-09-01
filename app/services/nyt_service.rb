@@ -1,0 +1,26 @@
+class NytService
+  include HTTParty
+  base_uri "https://api.nytimes.com/svc/topstories/v2"
+
+  def initialize(section = "world")
+    @section = section
+    @api_key = Rails.application.credentials.dig(:nyt, :api_key)
+  end
+
+  def top_stories
+    response = self.class.get("/#{@section}.json", query: { "api-key" => @api_key })
+    if response.success?
+      response["results"].map do |article|
+        {
+          title: article["title"],
+          url: article["url"],
+          published_date: article["published_date"],
+          byline: article["byline"],
+          image: article["multimedia"]&.first&.dig("url")
+        }
+      end
+    else
+      []
+    end
+  end
+end

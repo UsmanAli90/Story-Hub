@@ -2,11 +2,20 @@ class NewsController < ApplicationController
   before_action :set_news, only: %i[show edit update destroy]
 
   def index
-    @news = News.all
+    @news = policy_scope(News)
   end
 
-  def show; end
+  def nyt
+    nyt_service = NytService.new("world")
+    @nyt_news = nyt_service.top_stories.first(5)
+  end
 
+  # GET /news/1 or /news.json
+  def show
+    authorize @news
+  end
+
+  # GET /news/new
   def new
     @news = News.new
   end

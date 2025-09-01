@@ -59,6 +59,11 @@ group :test do
   gem 'capybara'
 end
 
+gem "devise"
+gem "bootstrap"
+gem "sassc-rails"
+gem "pundit"
+gem 'httparty'
 gem 'bootstrap'
 gem 'devise'
 gem 'overcommit'
