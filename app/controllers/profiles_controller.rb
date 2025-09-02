@@ -19,6 +19,11 @@ class ProfilesController < ApplicationController
     redirect_to profile_path(@user), notice: "You unfollowed #{@user.name}"
   end
 
+  def toggle_notifications
+    current_user.update(email_notification: !current_user.email_notification)
+    redirect_to profile_path(current_user), notice: 'Email notifications updated!'
+  end
+
   private
 
   def set_user

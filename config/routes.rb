@@ -19,6 +19,7 @@ Rails.application.routes.draw do
     member do
       post :follow
       delete :unfollow
+      patch :toggle_notifications
     end
     resources :bookmarks, only: [:index]
   end
