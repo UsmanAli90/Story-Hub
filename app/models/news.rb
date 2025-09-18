@@ -8,6 +8,5 @@ class News < ApplicationRecord
     rejected: 3
   }
 
-  validates :title, presence: true
-  validates :body, presence: true
+  validates :title, :body, presence: true
 end

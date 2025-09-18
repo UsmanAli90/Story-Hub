@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Application_policy
 class ApplicationPolicy
   attr_reader :user, :record
 
@@ -46,7 +47,6 @@ class ApplicationPolicy
       raise NoMethodError, "You must define #resolve in #{self.class}"
     end
 
-
     def reader?
       user&.reader?
     end
@@ -58,7 +58,7 @@ class ApplicationPolicy
     def admin?
       user&.admin?
     end
-    
+
     def logged_in?
       user.present?
     end

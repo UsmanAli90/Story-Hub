@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Assuming you have not yet modified this file, each configuration option below
 # is set to its default value. Note that some are commented out while others
 # are not: uncommented lines are intended to protect your configuration from
@@ -14,7 +12,8 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = 'aee378aa81ed4ba60c0ccdb59d93bbfc30d4736f33ec8ebd1d1bbe1e525fec28bc06a53e278528fc0dc6a8db947972242177dc68ec688e08528f8a852d5139fa'
+  # config.secret_key = 'aee378aa81ed4ba60c0ccdb59d93bbfc30d4736f33ec8ebd1d1b
+  # be1e525fec28bc06a53e278528fc0dc6a8db947972242177dc68ec688e08528f8a852d5139fa'
 
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
@@ -25,19 +24,19 @@ Devise.setup do |config|
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
   # Use a real sender address that matches your SMTP account
-  config.mailer_sender = ENV["SMTP_USERNAME"] || Rails.application.credentials.dig(:smtp, :username)
+  config.mailer_sender = ENV['SMTP_USERNAME'] || Rails.application.credentials.dig(:smtp, :username)
 
   # Configure the class responsible to send e-mails.
-  config.mailer = "Devise::Mailer"
+  config.mailer = 'Devise::Mailer'
 
   # Configure the parent class responsible to send e-mails.
-  config.parent_mailer = "ActionMailer::Base"
+  config.parent_mailer = 'ActionMailer::Base'
 
   # ==> ORM configuration
   # Load and configure the ORM. Supports :active_record (default) and
   # :mongoid (bson_ext recommended) by default. Other ORMs may be
   # available as additional gems.
-  require "devise/orm/active_record"
+  require 'devise/orm/active_record'
 
   # ==> Configuration for any authentication mechanism
   # Configure which keys are used when authenticating a user. The default is
@@ -59,12 +58,12 @@ Devise.setup do |config|
   # Configure which authentication keys should be case-insensitive.
   # These keys will be downcased upon creating or modifying a user and when used
   # to authenticate or find a user. Default is :email.
-  config.case_insensitive_keys = [ :email ]
+  config.case_insensitive_keys = [:email]
 
   # Configure which authentication keys should have whitespace stripped.
   # These keys will have whitespace before and after removed upon creating or
   # modifying a user and when used to authenticate or find a user. Default is :email.
-  config.strip_whitespace_keys = [ :email ]
+  config.strip_whitespace_keys = [:email]
 
   # Tell if authentication through request.params is enabled. True by default.
   # It can be set to an array that will enable params authentication only for the
@@ -98,7 +97,7 @@ Devise.setup do |config|
   # Notice that if you are skipping storage for all authentication paths, you
   # may want to disable generating routes to Devise's sessions controller by
   # passing skip: :sessions to `devise_for` in your config/routes.rb
-  config.skip_session_storage = [ :http_auth ]
+  config.skip_session_storage = [:http_auth]
 
   # By default, Devise cleans up the CSRF token on authentication to
   # avoid CSRF token fixation attacks. This means that, when using AJAX
@@ -127,7 +126,8 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   # Set up a pepper to generate the hashed password.
-  # config.pepper = '45a31c8c32632cb2eae3c5504e664a5d18f3b6eaa9f1df8c6cb447440b9485cea359a29616bbfc98c1ae26ceeac904cf9de4fefaad10f16057859ec90b401deb'
+  # config.pepper = '45a31c8c32632cb2eae3c5504e664a5d18f3b6eaa9f1df8c
+  # 6cb447440b9485cea359a29616bbfc98c1ae26ceeac904cf9de4fefaad10f16057859ec90b401deb'
 
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
