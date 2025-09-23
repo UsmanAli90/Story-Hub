@@ -15,32 +15,24 @@ class NewsController < ApplicationController
 
   def create
     @news = News.new(news_params)
-
-    respond_to do |format|
-      if @news.save
-        format.html { redirect_to @news, notice: 'News was successfully created.' }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-      end
+    if @news.save
+      redirect_to @news, notice: 'News was successfully created.'
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
-    respond_to do |format|
-      if @news.update(news_params)
-        format.html { redirect_to @news, notice: 'News was successfully updated.', status: :see_other }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-      end
+    if @news.update(news_params)
+      redirect_to @news, notice: 'News was successfully updated.', status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @news.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to news_index_path, notice: 'News was successfully destroyed.', status: :see_other }
-    end
+    redirect_to news_index_path, notice: 'News was successfully destroyed.', status: :see_other
   end
 
   private
