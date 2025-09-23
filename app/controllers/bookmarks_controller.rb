@@ -1,20 +1,17 @@
 class BookmarksController < ApplicationController
   before_action :authenticate_user!
 
+  def index
+    @bookmarked_news = current_user.saved_news
+  end
+
   def create
-    news = News.find(params[:news_id])
-    current_user.bookmarks.create(news: news)
+    current_user.bookmarks.create(news_id: params[:new_id])
     redirect_to news
   end
 
   def destroy
-    news = News.find(params[:news_id])
-    current_user.bookmarks.find_by(news: news)&.destroy
+    current_user.bookmarks.find_by(news_id: params[:news_id])&.destroy
     redirect_to news
-  end
-
-  def index
-    @bookmarks = current_user.bookmarks.includes(:news)
-    @bookmarked_news = current_user.saved_news
   end
 end

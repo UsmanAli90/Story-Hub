@@ -16,7 +16,6 @@
   <div class="card mb-4">
     <div class="card-body">
       <h3 class="card-title"><%= @news.title %></h3>
-      <p class="text-muted"><i class="bi bi-tag"></i> <%= @news.category %></p>
       <% if @news.image.attached? %>
         <div class="mb-3">
           <%= image_tag @news.image,

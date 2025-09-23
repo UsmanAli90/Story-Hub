@@ -1,22 +1,21 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!
+  before_action :set_comment, only: %i[edit update destroy]
 
   def create
-    news = News.find(params[:news_id])
-    comment = news.comments.build(comment_params.merge(user: current_user))
+    comment = current_user.comments.new(comment_params.merge(news_id: params[:news_id]))
     if comment.save
-      redirect_to news
+      redirect_to news_path(params[:news_id])
     else
-      redirect_to news, alert: "Comment can't be blank"
+      redirect_to news_path(params[:news_id]), alert: comment.errors.full_messages.to_sentence
     end
   end
 
   def edit
-    @comment = current_user.comments.find(params[:id])
+    @comment
   end
 
   def update
-    @comment = current_user.comments.find(params[:id])
     if @comment.update(comment_params)
       redirect_to @comment.news
     else
@@ -25,9 +24,8 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-    comment = current_user.comments.find(params[:id])
-    news = comment.news
-    comment.destroy
+    news = @comment.news
+    @comment.destroy
     redirect_to news
   end
 
@@ -35,5 +33,9 @@ class CommentsController < ApplicationController
 
   def comment_params
     params.require(:comment).permit(:body, :parent_id)
+  end
+
+  def set_comment
+    @comment = current_user.comments.find(params[:id])
   end
 end
