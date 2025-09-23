@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Assuming you have not yet modified this file, each configuration option below
 # is set to its default value. Note that some are commented out while others
 # are not: uncommented lines are intended to protect your configuration from
@@ -14,7 +12,8 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = 'aee378aa81ed4ba60c0ccdb59d93bbfc30d4736f33ec8ebd1d1bbe1e525fec28bc06a53e278528fc0dc6a8db947972242177dc68ec688e08528f8a852d5139fa'
+  # config.secret_key = 'aee378aa81ed4ba60c0ccdb59d93bbfc30d4736f33ec8ebd1d1b
+  # be1e525fec28bc06a53e278528fc0dc6a8db947972242177dc68ec688e08528f8a852d5139fa'
 
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
@@ -24,13 +23,14 @@ Devise.setup do |config|
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  config.mailer_sender = 'please-change-me-at-config-initializers-devise@example.com'
+  # Use a real sender address that matches your SMTP account
+  config.mailer_sender = ENV['SMTP_USERNAME'] || Rails.application.credentials.dig(:smtp, :username)
 
   # Configure the class responsible to send e-mails.
-  # config.mailer = 'Devise::Mailer'
+  config.mailer = 'Devise::Mailer'
 
   # Configure the parent class responsible to send e-mails.
-  # config.parent_mailer = 'ActionMailer::Base'
+  config.parent_mailer = 'ActionMailer::Base'
 
   # ==> ORM configuration
   # Load and configure the ORM. Supports :active_record (default) and
@@ -126,7 +126,8 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   # Set up a pepper to generate the hashed password.
-  # config.pepper = '45a31c8c32632cb2eae3c5504e664a5d18f3b6eaa9f1df8c6cb447440b9485cea359a29616bbfc98c1ae26ceeac904cf9de4fefaad10f16057859ec90b401deb'
+  # config.pepper = '45a31c8c32632cb2eae3c5504e664a5d18f3b6eaa9f1df8c
+  # 6cb447440b9485cea359a29616bbfc98c1ae26ceeac904cf9de4fefaad10f16057859ec90b401deb'
 
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
@@ -143,7 +144,7 @@ Devise.setup do |config|
   # without confirming their account.
   # Default is 0.days, meaning the user cannot access the website without
   # confirming their account.
-  # config.allow_unconfirmed_access_for = 2.days
+  config.allow_unconfirmed_access_for = 0.days
 
   # A period that the user is allowed to confirm their account before their
   # token becomes invalid. For example, if set to 3.days, the user can confirm
