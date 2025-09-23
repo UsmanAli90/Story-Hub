@@ -1,6 +1,5 @@
 
 <div class="container mt-4">
-  <!-- Author + Follow -->
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h6 class="mb-0">Posted by <strong><%= @news.user.name %></strong></h6>
     <% if user_signed_in? && current_user != @news.user %>
@@ -14,30 +13,19 @@
     <% end %>
   </div>
 
-  <!-- News Card -->
   <div class="card mb-4">
     <div class="card-body">
-      <!-- Title -->
       <h3 class="card-title"><%= @news.title %></h3>
-
-      <!-- Category -->
       <p class="text-muted"><i class="bi bi-tag"></i> <%= @news.category %></p>
-
-      <!-- Image -->
       <% if @news.image.attached? %>
         <div class="mb-3">
           <%= image_tag @news.image,
               class: "img-fluid rounded" %>
         </div>
       <% end %>
-
-      <!-- Body -->
       <p class="card-text"><%= @news.body %></p>
     </div>
-
-    <!-- Like + Save -->
     <div class="card-footer d-flex justify-content-between align-items-center">
-      <!-- Likes -->
       <div>
         <span class="me-2"><strong><%= @news.likes.count %></strong> Likes</span>
         <% if user_signed_in? %>
@@ -50,8 +38,6 @@
           <% end %>
         <% end %>
       </div>
-
-      <!-- Save -->
       <div>
         <% if user_signed_in? %>
           <% if current_user.bookmarks.exists?(news: @news) %>
@@ -66,7 +52,6 @@
     </div>
   </div>
 
-  <!-- Comments Section -->
   <div class="card">
     <div class="card-header">
       <h5 class="mb-0">Comments (<%= @news.comments.count %>)</h5>
@@ -97,7 +82,6 @@
             <% end %>
           </div>
 
-          <!-- Reply form -->
           <% if user_signed_in? %>
             <%= form_with(model: [@news, Comment.new], local: true) do |form| %>
               <div class="input-group mb-2">
@@ -108,7 +92,6 @@
             <% end %>
           <% end %>
 
-          <!-- Nested Replies -->
           <% comment.replies.each do |reply| %>
             <div class="ms-4 border-start ps-3 mt-2">
               <p><strong><%= reply.user.name %>:</strong> <%= reply.body %></p>
