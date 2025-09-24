@@ -6,16 +6,14 @@ class NewsController < ApplicationController
   end
 
   def nyt
-    nyt_service = NytService.new("world")
+    nyt_service = NytService.new('world')
     @nyt_news = nyt_service.top_stories.first(5)
   end
 
-  # GET /news/1 or /news.json
   def show
     authorize @news
   end
 
-  # GET /news/new
   def new
     @news = News.new
   end

@@ -23,8 +23,8 @@ Rails.application.routes.draw do
     resources :bookmarks, only: [:index]
   end
 
-  root "news#index"
-  get "nyt_top_stories", to: "news#nyt", as: :nyt_top_stories
+  root 'news#index'
+  get 'nyt_top_stories', to: 'news#nyt', as: :nyt_top_stories
   devise_for :users, controllers: {
     sessions: 'users/sessions'
   }
