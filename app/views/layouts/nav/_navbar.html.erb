@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">NewsApp</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to "Home", root_path, class: "nav-link #{current_page?(root_path) ? 'active' : ''}" %>
+        </li>
+
+        <% if current_user %>
+          <li class="nav-item">
+            <span class="nav-link text-capitalize"><%= current_user.role %></span>
+          </li>
+
+          <% if current_user.role == 'journalist' %>
+            <li class="nav-item">
+              <%= link_to "Post News", new_news_path, class: "nav-link" %>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <% if current_user %>
+          <li class="nav-item me-2">
+            <%= link_to "Saved News",news_bookmarks_path(current_user), class: "btn btn-info" %>
+          </li>
+
+          <li class="nav-item me-2">
+            <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-danger" %>
+          </li>
+
+          <li class="nav-item">
+            <%= link_to profile_path(current_user), class: "nav-link p-0" do %>
+              <%= image_tag "profileicon.png", alt: "Profile", class: "rounded-circle", size: "35x35" %>
+            <% end %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Login", new_user_session_path, class: "btn btn-success" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,7 +1,32 @@
 Rails.application.routes.draw do
-  resources :news
-  root 'home#index'
-  devise_for :users
+  get 'profiles/show'
+  resources :news do
+    member do
+      post :submit
+      post :approve
+      post :reject
+      patch :change_category
+    end
+
+    resources :likes, only: %i[create destroy]
+    resources :bookmarks, only: %i[create destroy index]
+    resources :comments, only: %i[create destroy update] do
+      resources :comments, only: %i[create destroy update]
+    end
+  end
+
+  resources :profiles, only: [:show] do
+    member do
+      post :follow
+      delete :unfollow
+    end
+    resources :bookmarks, only: [:index]
+  end
+
+  root 'news#index'
+  devise_for :users, controllers: {
+    sessions: 'users/sessions'
+  }
 
   devise_scope :user do
     get '/admin/login', to: 'devise/sessions#new', as: :admin_login
@@ -9,18 +34,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root to: 'dashboard#index'
   end
-  # resources :admin, only: [ :index]
-  # get "/admin/login", to: "admin#login"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get 'up' => 'rails/health#show', as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/*
   get 'service-worker' => 'rails/pwa#service_worker', as: :pwa_service_worker
   get 'manifest' => 'rails/pwa#manifest', as: :pwa_manifest
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

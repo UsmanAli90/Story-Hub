@@ -22,18 +22,19 @@
   </div>
 
   <div>
-    <%= form.label :status, style: "display: block" %>
-    <%= form.number_field :status %>
+    <%= form.file_field :image %>
   </div>
 
   <div>
-    <%= form.label :category, style: "display: block" %>
-    <%= form.text_field :category %>
-  </div>
-
-  <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
+    <%= form.label :category_id, "Category", style: "display: block" %>
+    <% if @categories&.any? %>
+      <%= form.select :category_id,
+                      options_from_collection_for_select(@categories, :id, :name, news.category_id),
+                      { prompt: "Select a category..." },
+                      { style: "width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" } %>
+    <% else %>
+      <p style="color: #dc3545; font-size: 0.9em;">No categories available. Please contact an administrator.</p>
+    <% end %>
   </div>
 
   <div>

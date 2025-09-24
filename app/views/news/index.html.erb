@@ -1,15 +1,10 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "News" %>
 
-<h1>News</h1>
 
-<div id="news">
+<div id="news" >
   <% @news.each do |news| %>
-    <%= render news %>
-    <p>
-      <%= link_to "Show this news", news %>
-    </p>
+    <h2><%= link_to news.title, news, class:"nav-link" %></h2>
+    <p><%= news.user.name %> Posted this news on <%= news.created_at.strftime("%B %d, %Y") %></p><br><hr>
   <% end %>
 </div>
 

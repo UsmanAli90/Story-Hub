@@ -1,27 +1,109 @@
-<div id="<%= dom_id news %>">
-  <p>
-    <strong>Title:</strong>
-    <%= news.title %>
-  </p>
 
-  <p>
-    <strong>Body:</strong>
-    <%= news.body %>
-  </p>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="mb-0">Posted by <strong><%= @news.user.name %></strong></h6>
+    <% if user_signed_in? && current_user != @news.user %>
+      <% if current_user.following.include?(@news.user) %>
+        <%= button_to "Unfollow", unfollow_profile_path(@news.user),
+            method: :delete, class: "btn btn-sm btn-outline-danger" %>
+      <% else %>
+        <%= button_to "Follow", follow_profile_path(@news.user),
+            method: :post, class: "btn btn-sm btn-outline-primary" %>
+      <% end %>
+    <% end %>
+  </div>
 
-  <p>
-    <strong>Status:</strong>
-    <%= news.status %>
-  </p>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title"><%= @news.title %></h3>
+      <% if @news.image.attached? %>
+        <div class="mb-3">
+          <%= image_tag @news.image,
+              class: "img-fluid rounded" %>
+        </div>
+      <% end %>
+      <p class="card-text"><%= @news.body %></p>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+      <div>
+        <span class="me-2"><strong><%= @news.likes.count %></strong> Likes</span>
+        <% if user_signed_in? %>
+          <% if current_user.likes.exists?(news: @news) %>
+            <%= button_to "Unlike", news_like_path(@news, current_user.likes.find_by(news: @news)),
+                method: :delete, class: "btn btn-sm btn-danger" %>
+          <% else %>
+            <%= button_to "Like", news_likes_path(@news),
+                method: :post, class: "btn btn-sm btn-outline-danger" %>
+          <% end %>
+        <% end %>
+      </div>
+      <div>
+        <% if user_signed_in? %>
+          <% if current_user.bookmarks.exists?(news: @news) %>
+            <%= button_to "Unsave", news_bookmark_path(@news, current_user.bookmarks.find_by(news: @news)),
+                method: :delete, class: "btn btn-sm btn-warning" %>
+          <% else %>
+            <%= button_to "Save", news_bookmarks_path(@news),
+                method: :post, class: "btn btn-sm btn-outline-warning" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
 
-  <p>
-    <strong>Category:</strong>
-    <%= news.category %>
-  </p>
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0">Comments (<%= @news.comments.count %>)</h5>
+    </div>
+    <div class="card-body">
+      <% if user_signed_in? %>
+        <%= form_with(model: [@news, Comment.new], local: true) do |form| %>
+          <div class="mb-3">
+            <%= form.text_area :body, rows: 3, class: "form-control", placeholder: "Write a comment..." %>
+          </div>
+          <%= form.submit "Post Comment", class: "btn btn-primary" %>
+        <% end %>
+      <% else %>
+        <p class="text-muted">You must be logged in to comment.</p>
+      <% end %>
+    </div>
+    <ul class="list-group list-group-flush">
+      <% @news.comments.where(parent_id: nil).each do |comment| %>
+        <li class="list-group-item">
+          <p><strong><%= comment.user.name%>:</strong> <%= comment.body %></p>
 
-  <p>
-    <strong>User:</strong>
-    <%= news.user_id %>
-  </p>
+          <div class="d-flex mb-2">
+            <% if comment.user == current_user %>
+              <%= link_to "Edit", news_comment_comments_path(@news, comment),
+                  class: "btn btn-sm btn-outline-secondary me-2" %>
+              <%= button_to "Delete", news_comment_path(@news, comment),
+                  method: :delete, class: "btn btn-sm btn-outline-danger" %>
+            <% end %>
+          </div>
 
+          <% if user_signed_in? %>
+            <%= form_with(model: [@news, Comment.new], local: true) do |form| %>
+              <div class="input-group mb-2">
+                <%= form.hidden_field :parent_id, value: comment.id %>
+                <%= form.text_field :body, class: "form-control", placeholder: "Reply..." %>
+                <button class="btn btn-sm btn-outline-primary">Reply</button>
+              </div>
+            <% end %>
+          <% end %>
+
+          <% comment.replies.each do |reply| %>
+            <div class="ms-4 border-start ps-3 mt-2">
+              <p><strong><%= reply.user.name %>:</strong> <%= reply.body %></p>
+              <% if reply.user == current_user %>
+                <%= link_to "Edit", news_comment_comment_path(@news, reply),
+                    class: "btn btn-sm btn-outline-secondary me-2" %>
+                <%= button_to "Delete", news_comment_path(@news, reply),
+                    method: :delete, class: "btn btn-sm btn-outline-danger" %>
+              <% end %>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
 </div>

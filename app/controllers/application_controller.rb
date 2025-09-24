@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include Pundit::Authorization
 
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
 
   def after_sign_in_path_for(resource)
     stored_location_for(resource) || (resource.respond_to?(:admin) && resource.admin? ? admin_root_path : root_path)
@@ -25,5 +26,9 @@ class ApplicationController < ActionController::Base
 
   def user_not_authorized
     redirect_to(request.referer || root_path, alert: 'You are not authorized to perform this action.')
+  end
+
+  def record_not_found
+    redirect_back fallback_location: root_path, alert: 'Record not found.'
   end
 end

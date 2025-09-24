@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <h3>My Saved News</h3>
+  <% if @bookmarked_news.any? %>
+    <% @bookmarked_news.each do |news| %>
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to news.title, news_path(news) %></h5>
+          <p class="card-text text-muted"><%= truncate(news.body, length: 120) %></p>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-muted">You haven’t saved any news yet.</p>
+  <% end %>
+</div>
