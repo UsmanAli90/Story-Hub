@@ -5,6 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :confirmable
 
   enum :role, { reader: 0, journalist: 1, admin: 2 }
+
   validates :name, :role, presence: true
 
   has_many :news, dependent: :destroy

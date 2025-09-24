@@ -1,13 +1,13 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_comment, only: %i[edit update destroy]
+  before_action :build_comment, only: :create
 
   def create
-    comment = current_user.comments.new(comment_params.merge(news_id: params[:news_id]))
-    if comment.save
+    if @comment.save
       redirect_to news_path(params[:news_id])
     else
-      redirect_to news_path(params[:news_id]), alert: comment.errors.full_messages.to_sentence
+      redirect_to news_path(params[:news_id]), alert: @comment.errors.full_messages.to_sentence
     end
   end
 
@@ -37,5 +37,9 @@ class CommentsController < ApplicationController
 
   def set_comment
     @comment = current_user.comments.find(params[:id])
+  end
+
+  def build_comment
+    @comment = current_user.comments.new(comment_params.merge(news_id: params[:news_id]))
   end
 end

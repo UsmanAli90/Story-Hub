@@ -9,7 +9,7 @@ class ProfilesController < ApplicationController
   end
 
   def follow
-    current_user.following_relationships.find_or_create_by(followed: @user) if current_user != @user
+    current_user.following_relationships.create(followed: @user) if current_user != @user
     redirect_to profile_path(@user), notice: "You are now following #{@user.name}"
   end
 
