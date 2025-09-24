@@ -8,6 +8,9 @@ class NewsController < ApplicationController
   def nyt
     nyt_service = NytService.new('world')
     @nyt_news = nyt_service.top_stories.first(5)
+    return unless @nyt_news.blank?
+
+    flash.now[:alert] = 'Sorry, we could not fetch the latest New York Times stories at this moment.'
   end
 
   def show

@@ -13,6 +13,9 @@ class NytService
     return [] unless response.success?
 
     build_articles(response['results'])
+  rescue StandardError => e
+    Rails.logger.error("NYT API error: #{e.class} - #{e.message}")
+    []
   end
 
   private
