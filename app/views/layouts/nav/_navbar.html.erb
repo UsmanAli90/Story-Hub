@@ -23,7 +23,7 @@
           </li>
 
           <li class="nav-item">
-            <%= link_to "NYT Top Stories", nyt_top_stories_path, class: "nav-link #{current_page?(nyt_top_stories_path) ? 'active' : ''}" %>
+            <%= link_to "NYT Top Stories", live_news_path, class: "nav-link #{current_page?(live_news_path) ? 'active' : ''}" %>
           </li>
 
           <% if current_user.role == 'journalist' %>

@@ -5,7 +5,7 @@ class NewsController < ApplicationController
     @news = policy_scope(News)
   end
 
-  def nyt
+  def live
     nyt_service = NytService.new('world')
     @nyt_news = nyt_service.top_stories.first(5)
     return unless @nyt_news.blank?

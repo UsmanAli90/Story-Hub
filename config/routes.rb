@@ -24,7 +24,7 @@ Rails.application.routes.draw do
   end
 
   root 'news#index'
-  get 'nyt_top_stories', to: 'news#nyt', as: :nyt_top_stories
+  get 'nyt_top_stories', to: 'news#live', as: :live_news
   devise_for :users, controllers: {
     sessions: 'users/sessions'
   }

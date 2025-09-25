@@ -1,6 +1,6 @@
 class NewsPolicy < ApplicationPolicy
   def index?
-    true
+    user.role.present?
   end
 
   def show?
@@ -52,12 +52,14 @@ class NewsPolicy < ApplicationPolicy
 
   class Scope < Scope
     def resolve
-      if user&.admin?
+      if user.admin?
         scope.all
-      elsif user&.journalist?
+      elsif user.journalist?
         scope.where(user: user).or(scope.approved)
-      else
+      elsif user.role.present?
         scope.approved
+      else
+        scope.none
       end
     end
   end
