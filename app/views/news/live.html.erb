@@ -1,0 +1,18 @@
+<h2 class="text-center mb-3">NYT Top Stories</h2>
+
+<div class="row">
+  <% @nyt_news.each do |article| %>
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        <% if article[:image].present? %>
+          <%= image_tag article[:image], class: "card-img-top", alt: article[:title] %>
+        <% end %>
+        <div class="card-body">
+          <h5 class="card-title"><%= article[:title] %></h5>
+          <p class="card-text"><%= article[:byline] %></p>
+          <%= link_to "Read more", article[:url], class: "btn btn-primary", target: "_blank" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

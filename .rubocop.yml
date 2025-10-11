@@ -132,6 +132,7 @@ Metrics/MethodLength:
   Exclude:
   - 'db/migrate/*'
 Metrics/AbcSize:
+  Max: 25
   Exclude:
     - 'db/migrate/*.rb'
 Naming/BlockForwarding: # new in 1.24

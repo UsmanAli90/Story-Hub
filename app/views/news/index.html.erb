@@ -1,11 +1,20 @@
-<% content_for :title, "News" %>
-
-
-<div id="news" >
+<% content_for :title, "News" %><br>
+<h2>Latest News</h2><br><br>
+<div class="row">
   <% @news.each do |news| %>
-    <h2><%= link_to news.title, news, class:"nav-link" %></h2>
-    <p><%= news.user.name %> Posted this news on <%= news.created_at.strftime("%B %d, %Y") %></p><br><hr>
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        <%= image_tag news.image, class: "card-img-top" %>
+        <div class="card-body">
+          <h3 class="card-title"><%= link_to news.title, news%></h3>
+          <p class="card-text"><%= news.user.name%> Posted this news on <%= news.created_at.strftime("%B %d, %Y") %></p>
+          <%= link_to "Learn more", news,  class: "btn btn-primary"%>
+        </div>
+      </div>
+  </div>
   <% end %>
 </div>
 
-<%= link_to "New news", new_news_path %>
+<br><br>
+
+

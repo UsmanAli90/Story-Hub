@@ -61,6 +61,7 @@ end
 
 gem 'bootstrap'
 gem 'devise'
+gem 'httparty'
 gem 'overcommit'
 gem 'pundit'
 gem 'rubocop'

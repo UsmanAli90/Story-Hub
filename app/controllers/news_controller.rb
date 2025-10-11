@@ -2,10 +2,20 @@ class NewsController < ApplicationController
   before_action :set_news, only: %i[show edit update destroy]
 
   def index
-    @news = News.all
+    @news = policy_scope(News)
   end
 
-  def show; end
+  def live
+    nyt_service = NytService.new('world')
+    @nyt_news = nyt_service.top_stories.first(5)
+    return unless @nyt_news.blank?
+
+    flash.now[:alert] = 'Sorry, we could not fetch the latest New York Times stories at this moment.'
+  end
+
+  def show
+    authorize @news
+  end
 
   def new
     @news = News.new
