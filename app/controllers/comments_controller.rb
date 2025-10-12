@@ -4,10 +4,15 @@ class CommentsController < ApplicationController
   before_action :build_comment, only: :create
 
   def create
-    if @comment.save
-      redirect_to news_path(params[:news_id])
+    news = News.find(params[:news_id])
+    comment = news.comments.build(comment_params.merge(user: current_user))
+    if comment.save
+      if news.user.email_notifications_enabled?
+        NotificationMailer.article_commented(news, current_user, comment).deliver_later
+      end
+      redirect_to news
     else
-      redirect_to news_path(params[:news_id]), alert: @comment.errors.full_messages.to_sentence
+      redirect_to news, alert: "Comment can't be blank"
     end
   end
 
